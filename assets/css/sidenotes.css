@@ -19,7 +19,7 @@
     --sn-tint-strong: oklch(90% 0.07 var(--sn-hue, 265));
     padding: 0 0.15em;
     border-radius: 2px;
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     font-weight: 600;
     font-size: 1.05em;
     color: var(--sn-ink);
@@ -57,7 +57,7 @@
     padding-left: 0.3em;
 }
 .gh-content ol.footnotes-list > li::marker {
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     font-weight: 600;
     color: oklch(45% 0.15 var(--sn-hue, 265));
 }
@@ -95,7 +95,7 @@
     padding: 0.2em 0;
     pointer-events: auto;
     cursor: pointer;
-    font-family: var(--font-sans-serif);
+    font-family: var(--font-body);
     font-size: 1.4rem;
     line-height: 1.45;
     color: #464646;
@@ -117,7 +117,7 @@
 
 .sidenote-number {
     margin-right: 0.35em;
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     font-weight: 700;
     font-size: 1.05em;
     color: var(--sn-ink);
@@ -143,7 +143,7 @@
 .sidenote--repeat .sidenote-number::after {
     content: "↺";
     margin-left: 0.15em;
-    font-family: var(--font-sans-serif);
+    font-family: var(--font-body);
     font-weight: 400;
     opacity: 0.6;
 }
@@ -166,7 +166,7 @@
     border: 0;
     background: none;
     font: inherit;
-    font-family: var(--font-display);
+    font-family: var(--font-label);
     color: var(--sn-ink);
     text-decoration: underline;
     cursor: pointer;
@@ -255,7 +255,7 @@
 
 /* Pandoc-style [text]{.smallcaps} spans (converted by assets/js/smallcaps.js).
    Font-agnostic: a font with real small caps (OpenType smcp) uses them; one without
-   (e.g. Ranade) gets synthesised small caps. `font-variant` first as the CSS2 fallback.
+   (e.g. Iosevka Etoile, Redaction) gets synthesised small caps. `font-variant` first as the CSS2 fallback.
    The slight tracking helps synthesised caps and is harmless for real ones. */
 .smallcaps {
     font-variant: small-caps;
