@@ -1,0 +1,120 @@
+/* Excerpts (post/page header .gh-excerpt and the front-page card excerpt)
+/* ----------------------------------------------------------
+   Smaller text in a rectangle over a nearly transparent rainbow that drifts,
+   with periodic glitch bursts: horizontal slices of a second rainbow layer jump
+   sideways and hue-shift, and the base layer jitters. Uses steps() timing so
+   movement is abrupt, like corrupted video, rather than smooth. */
+
+.gh-excerpt,
+.gh-card-content .gh-card-excerpt {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 1em 1.3em;
+    line-height: 1.55;
+    color: #3a3a3a;
+}
+
+.gh-excerpt {
+    justify-self: center;
+    max-width: 600px;
+    margin: 2rem auto 0;
+    font-size: 1.6rem;
+}
+
+.gh-card-content .gh-card-excerpt {
+    margin: 1.4rem 0 0;
+    padding: 0.9em 1.1em;
+    font-size: 1.35rem;
+}
+
+/* Base layer: drifting rainbow + scanlines, with occasional jitter. */
+.gh-excerpt::before,
+.gh-card-excerpt::before,
+.gh-excerpt::after,
+.gh-card-excerpt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.gh-excerpt::before,
+.gh-card-excerpt::before {
+    background:
+        repeating-linear-gradient(0deg, transparent 0 2px, rgba(255, 255, 255, 0.6) 2px 3px),
+        linear-gradient(90deg, var(--rainbow-bright));
+    background-size: 100% 100%, 300% 100%;
+    opacity: 0.17;
+    animation:
+        excerpt-drift 18s linear infinite alternate,
+        excerpt-jitter 9s steps(1, end) infinite;
+}
+
+/* Glitch layer: the rainbow offset by a third, shown only in jumping slices. */
+.gh-excerpt::after,
+.gh-card-excerpt::after {
+    background:
+        repeating-linear-gradient(0deg, transparent 0 1px, rgba(255, 255, 255, 0.5) 1px 2px),
+        linear-gradient(90deg, var(--rainbow-bright));
+    background-size: 100% 100%, 300% 100%;
+    background-position: 0 0, 66% 0;
+    opacity: 0.32;
+    clip-path: inset(0 0 100% 0);
+    animation: excerpt-glitch 6s steps(1, end) infinite;
+}
+
+/* Desynchronise the cards so the front page doesn't glitch in unison. */
+.gh-postfeed > :nth-child(3n+2) .gh-card-excerpt::after { animation-delay: -2.1s; animation-duration: 7.3s; }
+.gh-postfeed > :nth-child(3n+3) .gh-card-excerpt::after { animation-delay: -4.4s; animation-duration: 5.2s; }
+.gh-postfeed > :nth-child(3n+2) .gh-card-excerpt::before { animation-delay: -5s, -3.7s; }
+.gh-postfeed > :nth-child(3n+3) .gh-card-excerpt::before { animation-delay: -11s, -6.2s; }
+
+@keyframes excerpt-drift {
+    from { background-position: 0 0, 0% 0; }
+    to   { background-position: 0 0, 100% 0; }
+}
+
+@keyframes excerpt-jitter {
+    0%, 100% { translate: 0 0; filter: none; }
+    31% { translate: 0 0; filter: none; }
+    32% { translate: 4px 0; filter: hue-rotate(50deg) saturate(1.8); }
+    33% { translate: -3px 1px; filter: hue-rotate(-30deg); }
+    34% { translate: 0 0; filter: none; }
+    67% { translate: 0 0; }
+    68% { translate: -5px 0; filter: hue-rotate(-70deg) saturate(2); }
+    69% { translate: 0 0; filter: none; }
+}
+
+@keyframes excerpt-glitch {
+    0%, 100% { clip-path: inset(0 0 100% 0); transform: none; filter: none; }
+    /* burst 1 */
+    12% { clip-path: inset(10% 0 62% 0); transform: translateX(-8px); filter: hue-rotate(90deg); }
+    13% { clip-path: inset(55% 0 22% 0); transform: translateX(11px); filter: hue-rotate(200deg); }
+    14% { clip-path: inset(30% 0 50% 0); transform: translateX(-4px); filter: hue-rotate(20deg); }
+    15% { clip-path: inset(0 0 100% 0); transform: none; filter: none; }
+    /* burst 2 */
+    47% { clip-path: inset(0 0 100% 0); transform: none; }
+    48% { clip-path: inset(70% 0 6% 0); transform: translateX(14px); filter: hue-rotate(140deg) saturate(2); }
+    49% { clip-path: inset(15% 0 70% 0); transform: translateX(-12px); filter: hue-rotate(300deg); }
+    50% { clip-path: inset(40% 0 36% 0); transform: translateX(6px); filter: hue-rotate(60deg); }
+    51% { clip-path: inset(0 0 100% 0); transform: none; filter: none; }
+    /* burst 3: a single thin tear */
+    79% { clip-path: inset(0 0 100% 0); transform: none; }
+    80% { clip-path: inset(84% 0 4% 0); transform: translateX(-10px); filter: hue-rotate(240deg); }
+    81% { clip-path: inset(0 0 100% 0); transform: none; filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gh-excerpt::before,
+    .gh-card-excerpt::before,
+    .gh-excerpt::after,
+    .gh-card-excerpt::after {
+        animation: none;
+    }
+    .gh-excerpt::before,
+    .gh-card-excerpt::before {
+        background-position: 0 0, 50% 0;
+    }
+}

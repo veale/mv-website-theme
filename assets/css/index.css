@@ -29,6 +29,7 @@ production stylesheet in assets/built/screen.css using: npm run dev
    in custom.css for rules that must beat index.css's own body rules. */
 @import "custom.css";
 @import "sidenotes.css";
+@import "excerpt.css";
 
 
 
