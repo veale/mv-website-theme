@@ -5,7 +5,7 @@
 <article class="gh-article {{post_class}}">
 
     <header class="gh-header gh-canvas">
-        <span class="gh-post-meta"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time> <span class="bull">&bull;</span> {{reading_time}}</span>
+        <p class="gh-post-meta"><span class="gh-tag-box"><time datetime="{{date format="YYYY-MM-DD"}}">{{date format="D MMM YYYY"}}</time>, by {{#foreach authors}}{{#unless @first}}{{#if @last}} and {{else}}, {{/if}}{{/unless}}<a href="{{url}}">{{name}}</a>{{/foreach}}</span></p>
         <h1 class="gh-title">{{title}}</h1>
 
         {{#if custom_excerpt}}
@@ -62,10 +62,6 @@
     </div>
 
     <footer class="gh-footer gh-canvas">
-
-        <div class="gh-post-authors">
-            Written by {{#foreach authors}}<a href="{{url}}">{{name}}</a>{{/foreach}}
-        </div>
 
         {{#if comments}}
         <section class="gh-post-comments">

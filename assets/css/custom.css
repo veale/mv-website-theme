@@ -157,10 +157,8 @@ code, kbd, samp, pre,
     font-size: 0.85em;
 }
 
-/* Labels: dates, reading time, bylines, buttons, footer links. */
+/* Labels: date/byline boxes, buttons, footer links. */
 .gh-post-meta,
-.gh-card-meta,
-.gh-post-authors,
 .gh-foot-menu,
 .gh-button {
     font-family: var(--font-label);
