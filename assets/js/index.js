@@ -12,10 +12,13 @@ import smallcaps from "./smallcaps";
 import sidenotes from "./sidenotes";
 
 
-// Call the menu and infinite scroll functions
-menuOpen();
-infiniteScroll();
-radialNav();
-shootingStars();
-smallcaps(); // before sidenotes, which copies note content
-sidenotes();
+// Run each feature independently, so one failing (e.g. a missing element on an
+// unusual page) can't stop the others. smallcaps must run before sidenotes,
+// which copies footnote content into the margin.
+[menuOpen, infiniteScroll, radialNav, shootingStars, smallcaps, sidenotes].forEach((init) => {
+    try {
+        init();
+    } catch (err) {
+        console.error(`[theme] ${init.name} failed`, err);
+    }
+});
