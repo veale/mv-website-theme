@@ -8,6 +8,8 @@ import menuOpen from "./menuOpen";
 import infiniteScroll from "./infiniteScroll";
 import radialNav from "./radialNav";
 import shootingStars from "./shootingStars";
+import smallcaps from "./smallcaps";
+import sidenotes from "./sidenotes";
 
 
 // Call the menu and infinite scroll functions
@@ -15,3 +17,5 @@ menuOpen();
 infiniteScroll();
 radialNav();
 shootingStars();
+smallcaps(); // before sidenotes, which copies note content
+sidenotes();

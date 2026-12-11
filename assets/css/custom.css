@@ -311,3 +311,15 @@ a[rel~="me"] { display: none; }
 .gh-card-image:first-of-type {
     aspect-ratio: 16 / 9 !important;
 }
+
+
+/* Post grid: stop long unbreakable strings (bare URLs in excerpts) from widening a card
+   past its column and overlapping its neighbour. Grid items default to min-width:auto,
+   so the longest "word" sets the minimum column width unless this is reset. */
+.gh-postfeed > * {
+    min-width: 0;
+}
+.gh-card-content,
+.gh-card-title {
+    overflow-wrap: anywhere;
+}
